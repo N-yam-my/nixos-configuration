@@ -45,6 +45,9 @@
           <date-part name="day" form="numeric"/>
         </date>
       </if>
+      <else>
+        <text term="no date"/>
+      </else>
     </choose>
   </macro>
   <macro name="date-bibliography">
@@ -56,6 +59,9 @@
           <date-part name="day" form="numeric" suffix="日"/>
         </date>
       </if>
+      <else>
+        <text term="no date"/>
+      </else>
     </choose>
   </macro>
   <macro name="volume">
@@ -81,14 +87,13 @@
   </macro>
   <citation>
     <sort>
-      <key variable="authority"/>
-      <!-- <key variable="issued"/> -->
+      <key variable="issued" sort="ascending"/>
     </sort>
     <layout prefix="" suffix="" delimiter="、">
       <choose>
         <if match="all" type="legal_case" variable="title">
           <text variable="title"/>
-          <group prefix="(" suffix=")" delimiter="">
+          <group prefix="（" suffix="）" delimiter="">
             <text variable="authority"/>
             <text macro="note"/>
             <text macro="date-citation"/>
@@ -117,8 +122,7 @@
   </citation>
   <bibliography>
     <sort>
-      <key variable="authority"/>
-      <!-- <key variable="issued"/> -->
+      <key variable="issued" sort="ascending"/>
     </sort>
     <layout>
       <choose>
@@ -132,7 +136,7 @@
             <text variable="issue" suffix="号"/>
             <text variable="page" suffix="頁"/>
           </group>
-          <text variable="title" prefix="(" suffix=")"/>
+          <text variable="title" prefix="（" suffix="）"/>
         </if>
         <else-if type="legal_case">
           <group delimiter="">

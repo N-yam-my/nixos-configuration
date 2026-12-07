@@ -11,4 +11,4 @@ filters:
 cite-method: citeproc
 csl: precedent-jp.csl
 
-reference-doc: reference.docx
+reference-doc: ${USERDATA}/reference.docx
