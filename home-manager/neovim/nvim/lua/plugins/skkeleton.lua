@@ -15,8 +15,7 @@ local spec = {
         ["q"] = 'katakana',
         ["Q"] = 'hankatakana',
         ["<C-q>"] = 'zenkaku',
-        -- ["<C-l>"] = 'zenkaku',
-        ["gg"] = 'escape'
+        ["<C-l>"] = 'escape',
       }, true)
       -- 記号
       vim.fn['skkeleton#register_kanatable']('azik', {
@@ -361,6 +360,7 @@ local spec = {
         ["tyl"] = { 'ちょん', '' },
         ["cz"] = { 'ちゃん', '' },
         ["cn"] = { 'ちゃん', '' },
+        ["ck"] = { 'ちん', '' },
         ["cj"] = { 'ちゅん', '' },
         ["cd"] = { 'ちぇん', '' },
         ["cl"] = { 'ちょん', '' },
@@ -490,6 +490,7 @@ local spec = {
         ["zyl"] = { 'じょん', '' },
         ["jz"] = { 'じゃん', '' },
         ["jn"] = { 'じゃん', '' },
+        ["jk"] = { 'じん', '' },
         ["jj"] = { 'じゅん', '' },
         ["jd"] = { 'じぇん', '' },
         ["jl"] = { 'じょん', '' },
@@ -612,9 +613,9 @@ local spec = {
       -- vim.fn['skkeleton#register_keymap']('input', ';', 'henkanPoint')
       -- vim.fn['skkeleton#register_keymap']('input', 'q', 'katakana')
       vim.fn['skkeleton#register_keymap']('input', 'Q', 'hankatakana')
-      -- vim.fn['skkeleton#register_keymap']('input', '<C-l>', 'zenkaku')
+      vim.fn['skkeleton#register_keymap']('input', '<C-l>', 'escape')
       vim.fn['skkeleton#register_keymap']('input', '<C-q>', 'zenkaku')
-      -- vim.fn['skkeleton#register_keymap']('input', '/', 'abbrev')
+      vim.fn['skkeleton#register_keymap']('input', '\\', 'abbrev')
       vim.fn['skkeleton#register_keymap']('input', 'l', false)
       -- vim.fn['skkeleton#register_keymap']('input', ' ', 'henkanFirst')
       vim.fn['skkeleton#register_keymap']('henkan', 'x', false)

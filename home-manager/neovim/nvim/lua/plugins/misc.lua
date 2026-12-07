@@ -1,4 +1,5 @@
 -- Declare miscellaneous plugins:
+
 local spec = {
   {
     'folke/tokyonight.nvim',

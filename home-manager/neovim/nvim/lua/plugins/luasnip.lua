@@ -1,25 +1,34 @@
+local function luasnip_jump(direction, fallback)
+  return function()
+    local ls = require("luasnip")
+
+    if ls.jumpable(direction) then
+      ls.jump(direction)
+      return
+    end
+
+    local key = vim.api.nvim_replace_termcodes(fallback, true, false, true)
+    vim.api.nvim_feedkeys(key, "n", false)
+  end
+end
 local spec = {
   {
     'L3MON4D3/LuaSnip',
     event = 'InsertEnter',
     keys = {
       {
-        "<C-H>",
-        function()
-          require('luasnip').jump(1)
-        end,
-        mode = { 'i', 's' },
-        desc = 'LuaSnip jump forward',
-        silent = true,
+        "<C-L>",
+        luasnip_jump(1, "<C-L>"),
+        mode = { "i", "s" },
+        desc = "LuaSnip jump forward",
+        { noremap = true, silent = true },
       },
       {
-        "<C-L>",
-        function()
-          require('luasnip').jump(-1)
-        end,
-        mode = { 'i', 's' },
-        desc = 'LuaSnip jump backward',
-        silent = true,
+        "<C-H>",
+        luasnip_jump(-1, "<C-H>"),
+        mode = { "i", "s" },
+        desc = "LuaSnip jump backward",
+        { noremap = true, silent = true },
       },
       -- {
       --   "<C-E>",
@@ -31,7 +40,7 @@ local spec = {
       --   end,
       --   mode = { 'i', 's' },
       --   desc = 'LuaSnip choice',
-      --   silent = true,
+      --   { noremap = true, silent = true },
       -- },
     },
   },
