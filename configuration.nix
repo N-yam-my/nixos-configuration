@@ -9,6 +9,7 @@
 let
   biz-ud-mincho = pkgs.callPackage ./pkgs/biz-ud-mincho { inherit pkgs sources; };
   finale-maestro = pkgs.callPackage ./pkgs/finale-maestro { inherit pkgs sources; };
+  # moralerspace-ce = pkgs.callPackage ./pkgs/moralerspace-ce { inherit pkgs sources; };
 in
 {
 	# imports = [
@@ -88,6 +89,9 @@ in
       ];
       emoji = [
         "Noto Color Emoji"
+      ];
+      monospace = [
+        "MoralerSpace Krypton HW"
       ];
     };
   };
