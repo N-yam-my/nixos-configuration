@@ -34,6 +34,7 @@ local spec = {
       'Shougo/ddc-filter-sorter_lsp_kind',
       'Shougo/ddc-filter-converter_kind_labels',
       'vim-skk/skkeleton',
+      'L3MON4D3/LuaSnip',
       {
         'Shougo/ddc-source-lsp',
         dependencies = {
@@ -62,11 +63,14 @@ local spec = {
         sources = { 'skkeleton', 'lsp', 'file', 'around', },
         sourceOptions = {
           _ = {
-            matchers = { 'matcher_fuzzy', 'matcher_prefix' },
+            matchers = {
+              'matcher_fuzzy',
+              -- 'matcher_prefix'
+            },
             sorters = { 'sorter_fuzzy', 'sorter_rank' },
             converters = { 'converter_fuzzy' },
             minAutoCompleteLength = 1,
-            maxItems = 25,
+            maxItems = 100,
           },
           skkeleton = {
             mark = 'SKK',
@@ -79,8 +83,8 @@ local spec = {
             keywordPattern = '\\k+',
             mark = 'LSP',
             -- matchers = { 'matcher_head' },
-            sorters = { 'sorter_lsp_kind' },
-            converters = { 'converter_kind_labels' },
+            sorters = { 'sorter_fuzzy', 'sorter_lsp_kind' },
+            -- converters = { 'converter_kind_labels' },
             isVolatile = true,
             -- forceCompletionPattern = {[['\.\w*|:\w*|->\w*']]},
           },
@@ -88,7 +92,7 @@ local spec = {
             mark = 'F',
             isVolatile = true,
             minAutoCompleteLength = 3,
-            forceCompletionPattern = { [['\S/\S*']] },
+            forceCompletionPattern = { [[\S/\S*]] },
           },
           around = {
             mark = 'A',
@@ -98,8 +102,8 @@ local spec = {
         sourceParams = {
           lsp = {
             confirmBehavior = 'insert',
-            -- enableAdditonalTextedit = true,
-            enableResolveItem = false,
+            enableAdditonalTextedit = true,
+            enableResolveItem = true,
             lspengine = 'nvim-lsp',
             snippetEngine = vim.fn['denops#callback#register'](
               function(body)
@@ -115,44 +119,44 @@ local spec = {
           converter_fuzzy = {
             hlGroup = 'SpellBad',
           },
-          converter_kind_labels = {
-            kindLabels = {
-              Text = "",
-              Method = "",
-              Function = "",
-              Constructor = "",
-              Field = "",
-              Variable = "",
-              Class = "",
-              Interface = "",
-              Module = "",
-              Property = "",
-              Unit = "",
-              Value = "",
-              Enum = "",
-              Keyword = "",
-              Snippet = "",
-              Color = "",
-              File = "",
-              Reference = "",
-              Folder = "",
-              EnumMember = "",
-              Constant = "",
-              Struct = "",
-              Event = "",
-              Operator = "",
-              TypeParameter = ""
-            },
-            kindHlGroups = {
-              Method = "Function",
-              Function = "Function",
-              Constructor = "Function",
-              Field = "Identifier",
-              Variable = "Identifier",
-              Class = "Structure",
-              Interface = "Structure"
-            },
-          },
+          -- converter_kind_labels = {
+          --   kindLabels = {
+          --     Text = "",
+          --     Method = "",
+          --     Function = "",
+          --     Constructor = "",
+          --     Field = "",
+          --     Variable = "",
+          --     Class = "",
+          --     Interface = "",
+          --     Module = "",
+          --     Property = "",
+          --     Unit = "",
+          --     Value = "",
+          --     Enum = "",
+          --     Keyword = "",
+          --     Snippet = "",
+          --     Color = "",
+          --     File = "",
+          --     Reference = "",
+          --     Folder = "",
+          --     EnumMember = "",
+          --     Constant = "",
+          --     Struct = "",
+          --     Event = "",
+          --     Operator = "",
+          --     TypeParameter = ""
+          --   },
+          --   kindHlGroups = {
+          --     Method = "Function",
+          --     Function = "Function",
+          --     Constructor = "Function",
+          --     Field = "Identifier",
+          --     Variable = "Identifier",
+          --     Class = "Structure",
+          --     Interface = "Structure"
+          --   },
+          -- },
         },
       })
       -- vim.fn['ddc#custom#patch_global'](
