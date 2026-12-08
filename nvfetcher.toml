@@ -41,3 +41,7 @@ fetch.url = "https://github.com/googlefonts/morisawa-biz-ud-mincho/releases/down
 [finale-maestro]
 src.git = "https://github.com/eNote-GmbH/Maestro"
 fetch.github = "eNote-GmbH/Maestro"
+
+# [moraler-space-ce]
+# src.manual = "v3.10"
+# fetch.url = "https://github.com/knu/moralerspace/releases/download/v3.1.0/MoralerspaceHW_v3.1.0.zip"
