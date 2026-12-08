@@ -1,6 +1,5 @@
 {
 	description = "dotfiles for G83/HS";
-
 	inputs = {
 		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 		nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
@@ -9,7 +8,6 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
   };
-
 	outputs = { self, nixpkgs, nixos-wsl, home-manager, ... }@inputs:
   let
     system = "x86_64-linux";
