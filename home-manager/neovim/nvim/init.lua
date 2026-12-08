@@ -19,7 +19,7 @@ local opts = {
   },
   dev = {
     path = "@lazyPath@", -- WIP
-    patterns = { "" }, 
+    patterns = { "" },
   },
   performance = {
     reset_packpath = false,
@@ -32,4 +32,3 @@ local opts = {
   },
 }
 require("lazy").setup(opts)
-
